@@ -1,0 +1,66 @@
+### Login as admin
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "password"
+}
+
+### Login as employee
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "bob",
+  "password": "password"
+}
+
+### Create policy (replace TOKEN)
+POST http://localhost:8080/policies
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "name": "allow-sales-read",
+  "effect": "ALLOW",
+  "conditionExpression": "action == 'READ' and user.department == resource.department",
+  "enabled": true
+}
+
+### Check access using explicit user id
+POST http://localhost:8080/access/check
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "resourceId": 1,
+  "action": "READ"
+}
+
+### Check access using authenticated user
+POST http://localhost:8080/access/check/me
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "resourceId": 1,
+  "action": "READ"
+}
+
+### Get protected document
+GET http://localhost:8080/documents/1
+Authorization: Bearer TOKEN
+
+### List users with pagination + filter
+GET http://localhost:8080/users?page=0&size=5&department=IT
+Authorization: Bearer TOKEN
+
+### List resources with pagination + filter
+GET http://localhost:8080/resources?page=0&size=5&department=SALES
+Authorization: Bearer TOKEN
+
+### List policies with pagination + filter
+GET http://localhost:8080/policies?page=0&size=5&effect=ALLOW&enabled=true
+Authorization: Bearer TOKEN

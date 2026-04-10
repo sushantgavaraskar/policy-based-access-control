@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:pbacdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+jwt:
+  secret: 6f774a6779734357704369566a334d4b576a6a41657a765a6b4f5953697471525a4f6f6272426b4f474e4a6f7254794f6b6f6f6f61
+  expiration-millis: 3600000
+
+logging:
+  level:
+    com.example.pbac: INFO

@@ -1,0 +1,19 @@
+# Build output
+/target/
+
+# IDE/editor files
+/.vscode/
+/.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Env/local overrides
+.env
+.env.*
+!.env.example
